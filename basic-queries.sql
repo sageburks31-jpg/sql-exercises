@@ -11,7 +11,8 @@ SELECT ProductID, ProductName, UnitPrice
 FROM Products;
 
 
--- 3. Write a query to list the product id, product name, and unit price of every product. Except this time, sort them in ascending order by price.
+-- 3. Write a query to list the product id, product name, and unit price of every product. -
+-- -Except this time, sort them in ascending order by price.
 
 SELECT ProductID, ProductName, UnitPrice
 FROM Products
@@ -25,7 +26,8 @@ FROM Products
 WHERE UnitPrice <= 7.50;
 
 
--- 5. What are the products that we carry where we have at least 100 units on hand? Order them in descending order by price.
+-- 5. What are the products that we carry where we have at least 100 units on hand? -
+-- -Order them in descending order by price.
 
 SELECT ProductID, ProductName, UnitPrice, UnitsInStock
 FROM Products
@@ -33,7 +35,9 @@ WHERE UnitsInStock >= 100
 ORDER BY UnitPrice DESC;
 
 
--- 6. What are the products that we carry where we have at least 100 units on hand? Order them in descending order by price. If two or more have the same price, list those in ascending order by product name.
+-- 6. What are the products that we carry where we have at least 100 units on hand?-
+-- -Order them in descending order by price.-
+-- -If two or more have the same price, list those in ascending order by product name.
 
 SELECT ProductID, ProductName, UnitPrice, UnitsInStock
 FROM Products
@@ -41,7 +45,8 @@ WHERE UnitsInStock >= 100
 ORDER BY UnitPrice DESC, ProductName ASC;
 
 
--- 7. What are the products that we carry where we have no units on hand, but 1 or more units of them on backorder? Order them by product name.
+-- 7. What are the products that we carry where we have no units on hand, but 1 or more units of them on backorder?
+-- -Order them by product name.-
 
 SELECT ProductID, ProductName, UnitsInStock, UnitsOnOrder
 FROM Products
@@ -54,7 +59,8 @@ ORDER BY ProductName ASC;
 
 -- Categories
 
--- 9. Write a query that lists all of the columns and all the rows of the categories table. What is the category id of seafood?
+-- 9. Write a query that lists all the columns and all the rows of the categories table. -
+-- -What is the category id of seafood?
 
 
 SELECT *
@@ -62,10 +68,11 @@ FROM Categories;
 -- 8
 
 
--- 10. Examine the Products table. How does it identify the type (category) of each item sold? Write a query to list all of the seafood items we carry.
+-- 10. Examine the Products table. -
+-- -How does it identify the type (category) of each item sold? -
+-- -Write a query to list all the seafood items we carry.
 
 -- It uses CategoryID to identify the category.
-
 SELECT Products.ProductID, Products.ProductName
 FROM Products
 JOIN Categories
@@ -73,7 +80,7 @@ ON Products.CategoryID = Categories.CategoryID
 WHERE Categories.CategoryName LIKE 'Seafood';
 
 
--- 11. What are the first and last names of all of the Northwind employees?
+-- 11. What are the first and last names of all the Northwind employees?
 
 SELECT FirstName, LastName
 FROM Employees;
@@ -105,7 +112,8 @@ SELECT *
 FROM Suppliers;
 
 
--- 16. Examine the Products table. How do you know what supplier supplies each product? Write a query to list all the items that "Tokyo Traders" supplies to Northwind
+-- 16. Examine the Products table. How do you know what supplier supplies each product? -
+-- -Write a query to list all the items that "Tokyo Traders" supplies to Northwind
 
 -- It uses SupplierID to identify the supplier.
 SELECT Products.ProductID, Products.ProductName
