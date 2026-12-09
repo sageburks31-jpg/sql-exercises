@@ -35,24 +35,30 @@ FROM Products;
 -- 6. What is the supplier ID of each supplier and the number of items they supply? -
 -- -You can answer this query by only looking at the Products table.
 
-SELECT SupplierID, QuantityPerUnit
-FROM Products;
+SELECT SupplierID, COUNT(*) AS NumberOfItems
+FROM products
+GROUP BY SupplierID;
 
 
 -- 7. What is the category ID of each category and the average price of each item in the category? -
 -- -You can answer this query by only looking at the Products table.
 
-SELECT CategoryID, AVG(UnitPrice)
-FROM Products
+SELECT CategoryID, AVG(UnitPrice) AS AverageOfEachProduct
+FROM products
 GROUP BY CategoryID;
 
 
 -- 8. For suppliers that provide at least 5 items to Northwind, what is the supplier ID of each supplier and the number of items they supply? -
 -- -You can answer this query by only looking at the Products table.
 
-SELECT 
-
+SELECT SupplierID, COUNT(*) AS NumberOfItems
+FROM products
+GROUP BY SupplierID
+HAVING COUNT(*) >= 5;
 
 -- 9. List the product id, product name, and inventory value (unit price * units on hand). -
 -- -Sort the results in descending order by value. If two or more have the same value, order by product name.
 
+SELECT ProductID, ProductName, UnitsOnOrder * UnitPrice AS InventoryValue
+FROM products
+ORDER BY InventoryValue DESC, ProductName ASC;
