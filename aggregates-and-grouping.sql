@@ -15,9 +15,8 @@ FROM Employees;
 
 -- 3. What is the price of the cheapest item that Northwind sells?
 
-SELECT ProductName, MIN(UnitPrice) AS cheapest_price
-FROM Products
-GROUP BY ProductName;
+SELECT ProductName, UnitPrice AS cheapest_price
+FROM Products WHERE UnitPrice = (SELECT MIN(UnitPrice) FROM Products);
 
 
 -- 4. What is the average price of items that Northwind sells?
@@ -59,6 +58,5 @@ HAVING COUNT(*) >= 5;
 -- 9. List the product id, product name, and inventory value (unit price * units on hand). -
 -- -Sort the results in descending order by value. If two or more have the same value, order by product name.
 
-SELECT ProductID, ProductName, UnitsOnOrder * UnitPrice AS InventoryValue
-FROM products
-ORDER BY InventoryValue DESC, ProductName ASC;
+SELECT ProductID, ProductName, UnitPrice * UnitsInStock AS InventoryValue
+FROM Products ORDER BY InventoryValue DESC, ProductName ASC;
